@@ -444,8 +444,10 @@ dd {
 
 .one-legend span {
   grid-template-columns: 22px auto;
-  border: 2px solid currentColor;
-  padding: 7px 10px 7px 7px;
+  border: 1px solid color-mix(in srgb, var(--app-color) 58%, transparent);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--app-color) 12%, transparent);
+  padding: 7px 11px 7px 8px;
 }
 
 .one-stat-app {

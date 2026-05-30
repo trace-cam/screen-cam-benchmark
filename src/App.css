@@ -428,7 +428,7 @@ dd {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 10px 18px;
+  gap: 10px 12px;
 }
 
 .one-legend span,
@@ -443,7 +443,9 @@ dd {
 }
 
 .one-legend span {
-  grid-template-columns: 26px auto;
+  grid-template-columns: 22px auto;
+  border: 2px solid currentColor;
+  padding: 7px 10px 7px 7px;
 }
 
 .one-stat-app {
@@ -461,13 +463,6 @@ dd {
 .one-stat-app img {
   width: 22px;
   height: 22px;
-}
-
-.one-legend img {
-  width: 26px;
-  height: 26px;
-  border: 2px solid currentColor;
-  padding: 2px;
 }
 
 .one-stat-name {

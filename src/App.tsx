@@ -123,6 +123,8 @@ type MetricBarStyle = CSSProperties & {
   '--bar-color': string
 }
 
+type YAxisDomain = [number, number]
+
 type Locale = 'zh' | 'en'
 
 const apps = benchmark.apps as readonly AppInfo[]
@@ -455,6 +457,25 @@ const metricBarStyle = (value: number | null, max: number, color: string): Metri
   '--bar-color': color,
 })
 
+const getTimelineValues = (timelineSeries: TimelineSeries[]) =>
+  timelineSeries.flatMap(({ data }) => data.map((point) => point.value)).filter((value) => Number.isFinite(value))
+
+const getAreaYAxisDomain = (metric: MetricDefinition, timelineSeries: TimelineSeries[]): YAxisDomain | undefined => {
+  if (metric.key !== 'memoryUsedGiB') return undefined
+
+  const values = getTimelineValues(timelineSeries)
+  if (values.length === 0) return undefined
+
+  const min = Math.min(...values)
+  const max = Math.max(...values)
+  const spread = Math.max(max - min, 1)
+  const padding = Math.max(spread * 0.18, 0.6)
+  const lower = Math.max(0, Math.floor((min - padding) * 2) / 2)
+  const upper = Math.ceil((max + padding) * 2) / 2
+
+  return [lower, upper]
+}
+
 const TimelineTooltip = ({ active, payload, metric, locale }: TimelineTooltipProps) => {
   if (!active || !payload?.length) return null
   const point = payload[0].payload
@@ -489,6 +510,7 @@ const MetricTooltip = ({ active, payload, locale }: MetricTooltipProps) => {
 
 const OneMetricChart = ({ scenario, metric, locale }: { scenario: ScenarioInfo; metric: MetricDefinition; locale: Locale }) => {
   const timelineSeries = getTimelineSeries(scenario.id, metric)
+  const yAxisDomain = getAreaYAxisDomain(metric, timelineSeries)
 
   return (
     <article className="one-chart">
@@ -535,6 +557,7 @@ const OneMetricChart = ({ scenario, metric, locale }: { scenario: ScenarioInfo; 
             tickMargin={3}
             axisLine={{ stroke: chartColors.axis }}
             tickFormatter={(value) => formatAxisTick(Number(value), metric, locale)}
+            domain={yAxisDomain}
           />
           <Tooltip content={<TimelineTooltip metric={metric} locale={locale} />} cursor={{ stroke: chartColors.cursor, strokeDasharray: '3 3' }} />
           {timelineSeries.map(({ run, app, data }) => (
@@ -658,6 +681,7 @@ function App() {
 
   const isOnePage = viewMode === 'one'
   const timelineSeries = getTimelineSeries(scenarioId, selectedMetric)
+  const selectedYAxisDomain = getAreaYAxisDomain(selectedMetric, timelineSeries)
 
   const statBars = selectedRuns.map((run) => {
     const app = appById(run.appId)
@@ -906,6 +930,7 @@ function App() {
                   tickMargin={4}
                   axisLine={{ stroke: chartColors.axis }}
                   tickFormatter={(value) => formatAxisTick(Number(value), selectedMetric, locale)}
+                  domain={selectedYAxisDomain}
                 />
                 <Tooltip content={<TimelineTooltip metric={selectedMetric} locale={locale} />} cursor={{ stroke: chartColors.cursor, strokeDasharray: '3 3' }} />
                 {timelineSeries.map(({ run, app, data }) => (

@@ -443,7 +443,7 @@ dd {
 }
 
 .one-legend span {
-  grid-template-columns: 8px 22px auto;
+  grid-template-columns: 26px auto;
 }
 
 .one-stat-app {
@@ -457,16 +457,17 @@ dd {
   font-variant-numeric: tabular-nums;
 }
 
-.one-legend i {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-}
-
 .one-legend img,
 .one-stat-app img {
   width: 22px;
   height: 22px;
+}
+
+.one-legend img {
+  width: 26px;
+  height: 26px;
+  border: 2px solid currentColor;
+  padding: 2px;
 }
 
 .one-stat-name {

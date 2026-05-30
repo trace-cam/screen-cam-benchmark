@@ -575,8 +575,7 @@ const OnePageView = ({ locale }: { locale: Locale }) => {
         <div className="one-legend" aria-label={copy[locale].appsLabel}>
           {apps.map((app) => (
             <span key={app.id}>
-              <i style={{ background: app.color }} />
-              <img src={app.icon} alt="" />
+              <img src={app.icon} alt="" style={{ borderColor: app.color }} />
               {app.name}
             </span>
           ))}
